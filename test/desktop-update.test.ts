@@ -35,7 +35,7 @@ test('les erreurs polkit/PackageKit sont traduites en message actionnable', () =
   assert.match(updater, /package-install-untrusted/);
   assert.match(updater, /PackageKit considère ce paquet local comme non fiable/);
   assert.match(updater, /Authentification administrateur refusée ou annulée/);
-  assert.match(updater, /sudo dnf install --nogpgcheck/);
+  assert.match(updater, /sudo dnf install --no-gpgchecks/);
   assert.match(updater, /Ouvrir le paquet/);
 });
 
