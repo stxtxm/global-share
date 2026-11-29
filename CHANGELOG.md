@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.61] - 2026-11-29
+
+### Fixed
+- **Installation des mises à jour RPM sur Fedora 41+/Nobara (DNF5).** L’installateur utilisait `--nogpgcheck`, refusé par DNF5 qui attend `--no-gpgchecks`. L’updater détecte maintenant la version de DNF et utilise le drapeau compatible, tout en conservant le repli DNF4.
+
 ## [1.0.60] - 2026-11-29
 
 ### Changed
