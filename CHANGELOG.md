@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.64] - 2026-11-29
+
+### Fixed
+
+- **Installation RPM sur Nobara/Fedora (DNF5)** : l’updater desktop passe désormais `--setopt=localpkg_gpgcheck=0` (et conserve le flag GPG adapté) lors de l’installation locale des paquets `.rpm` via `dnf`/`yum`, corrigeant les échecs d’installation liés à la vérification GPG des paquets locaux sur DNF5/Nobara.
+
+### Changed
+
+- **Refonte visuelle desktop et mobile** : nouveau design system (variables de couleurs/surfaces/ombres/rayons), topbar et halo plus soignés, boutons et onglets plus lisibles, hero/accueil mieux hiérarchisés.
+- **Layout desktop élargi** : largeurs de contenu augmentées sur grand écran (`820px` / `960px` / `1160px`) avec espacements et paddings adaptés pour mieux exploiter l’espace sur desktop tout en conservant le confort mobile/APK.
+
 ## [1.0.63] - 2026-11-29
 
 ### Fixed
