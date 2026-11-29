@@ -204,8 +204,8 @@ function dnfNoGpgFlag(command) {
 
 function installCommand(type, installer) {
   if (type === 'deb') return ['dpkg', ['-i', installer]];
-  if (hasCommand('dnf')) return ['dnf', ['install', dnfNoGpgFlag('dnf'), '-y', installer]];
-  if (hasCommand('yum')) return ['yum', ['install', dnfNoGpgFlag('yum'), '-y', installer]];
+  if (hasCommand('dnf')) return ['dnf', ['install', '-y', '--setopt=localpkg_gpgcheck=0', dnfNoGpgFlag('dnf'), installer]];
+  if (hasCommand('yum')) return ['yum', ['install', '-y', '--setopt=localpkg_gpgcheck=0', dnfNoGpgFlag('yum'), installer]];
   return ['rpm', ['-Uvh', '--replacepkgs', '--replacefiles', '--nodeps', installer]];
 }
 

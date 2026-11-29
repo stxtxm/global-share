@@ -1,19 +1,21 @@
 /* ==========================================================================
    GlobalShare — design system
-   Mobile d'abord : une seule colonne, cibles tactiles >= 48px, safe-areas iOS,
-   barre d'action en bas (zone du pouce) et mouvement sobre.
+   Mobile d'abord, desktop enrichi : surfaces nettes, profondeur sobre,
+   cibles tactiles >= 48px, safe-areas iOS/Android.
    ========================================================================== */
 
 :root {
   /* Palette */
-  --gs-bg: #0a0b10;
-  --gs-bg-soft: #101219;
-  --gs-surface: rgba(255, 255, 255, 0.045);
-  --gs-surface-strong: rgba(255, 255, 255, 0.08);
-  --gs-border: rgba(255, 255, 255, 0.09);
+  --gs-bg: #08090f;
+  --gs-bg-soft: #0f1118;
+  --gs-surface: rgba(255, 255, 255, 0.042);
+  --gs-surface-raised: rgba(255, 255, 255, 0.065);
+  --gs-surface-strong: rgba(255, 255, 255, 0.085);
+  --gs-border: rgba(255, 255, 255, 0.085);
   --gs-border-strong: rgba(255, 255, 255, 0.16);
-  --gs-text: #f2f4f8;
-  --gs-dim: #98a0b3;
+  --gs-text: #f4f6fb;
+  --gs-text-soft: #d9deea;
+  --gs-dim: #95a0b5;
   --gs-accent: #a78bfa;
   --gs-accent-deep: #8b5cf6;
   --gs-accent-2: #22d3ee;
@@ -21,28 +23,41 @@
   --gs-danger: #fb7185;
   --gs-warning: #fbbf24;
 
-  /* Surfaces et barres système : une seule source pour les deux thèmes.
-     --gs-bg-rgb est utilisé dans rgba(var(--gs-bg-rgb), a) pour les dégradés. */
-  --gs-bg-rgb: 10, 11, 16;
-  --gs-sheet-bg: #14161f;
+  /* Surfaces et barres système : une seule source pour les deux thèmes. */
+  --gs-bg-rgb: 8, 9, 15;
+  --gs-sheet-bg: #131622;
   --gs-overlay-bg: rgba(4, 5, 9, 0.72);
+  --gs-overlay: rgba(5, 6, 10, 0.62);
   --gs-shadow: 0 22px 44px -24px rgba(0, 0, 0, 0.95);
-  --gs-card-shadow: 0 30px 60px -44px rgba(0, 0, 0, 0.95);
+  --gs-shadow-soft: 0 12px 40px -24px rgba(0, 0, 0, 0.65);
+  --gs-card-shadow: 0 1px 0 rgba(255,255,255,0.045) inset, 0 24px 56px -36px rgba(0, 0, 0, 0.78);
   --gs-on-accent: #0a0b10;
   --gs-placeholder: #5f6678;
   --gs-sheet-handle: rgba(255, 255, 255, 0.18);
+  --gs-toast-text: #1a1d2b;
   --gs-toast-success: #6ee7b7;
   --gs-toast-error: #fda4af;
   --gs-toast-warning: #fcd34d;
   --gs-toast-info: #c4b5fd;
+  --gs-toast-muted: #5c6478;
   --gs-hero-1: #ffffff;
-  --gs-hero-2: #c3c7d8;
+  --gs-hero-2: #b4bfd4;
+  --gs-success-deep: #059669;
+  --gs-accent-rgb: 167, 139, 250;
+  --gs-accent-soft: rgba(167, 139, 250, 0.12);
+  --gs-accent-soft-strong: rgba(167, 139, 250, 0.2);
+  --gs-accent-line: rgba(167, 139, 250, 0.28);
+  --gs-accent-border: rgba(167, 139, 250, 0.4);
+  --gs-accent-border-strong: rgba(167, 139, 250, 0.58);
 
   /* Rythme */
   --gs-radius: 20px;
   --gs-radius-sm: 14px;
+  --gs-radius-xs: 10px;
   --gs-tap: 48px;
   --gs-gutter: 16px;
+  --gs-content-max: 760px;
+  --gs-content-wide: 1160px;
 
   /* Anciens noms, conservés pour les styles hérités (globals.css) */
   --bg-dark: var(--gs-bg);
@@ -60,7 +75,7 @@
   position: relative;
   isolation: isolate;
   width: 100%;
-  max-width: 620px;
+  max-width: var(--gs-content-max);
   /* Tout tient dans l'écran : l'app ne défile jamais, seules les listes
      internes défilent si elles débordent. */
   height: 100dvh;
@@ -89,14 +104,15 @@
 /* --- Halo décoratif ------------------------------------------------------ */
 .gs-glow {
   position: fixed;
-  inset: -25% -35% auto -35%;
-  height: 62vh;
+  inset: -20% -20% auto -20%;
+  height: 68vh;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(46% 60% at 30% 40%, rgba(167, 139, 250, 0.32), transparent 70%),
-    radial-gradient(40% 55% at 76% 26%, rgba(34, 211, 238, 0.22), transparent 72%);
-  filter: blur(24px);
+    radial-gradient(42% 58% at 24% 34%, rgba(var(--gs-accent-rgb), 0.28), transparent 70%),
+    radial-gradient(34% 50% at 72% 22%, rgba(34, 211, 238, 0.18), transparent 72%),
+    radial-gradient(50% 45% at 50% 100%, rgba(var(--gs-accent-rgb), 0.08), transparent 70%);
+  filter: blur(28px);
 }
 
 
@@ -109,15 +125,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px var(--gs-gutter);
+  padding: 12px var(--gs-gutter);
   background: linear-gradient(
     to bottom,
-    rgba(var(--gs-bg-rgb), 0.94),
-    rgba(var(--gs-bg-rgb), 0.72) 62%,
+    rgba(var(--gs-bg-rgb), 0.96) 30%,
+    rgba(var(--gs-bg-rgb), 0.82) 72%,
     rgba(var(--gs-bg-rgb), 0)
   );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 
@@ -613,40 +629,58 @@
   justify-content: center;
   gap: 8px;
   min-height: var(--gs-tap);
-  padding: 0 18px;
+  padding: 0 20px;
   border-radius: var(--gs-radius-sm);
   border: 1px solid transparent;
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 650;
+  letter-spacing: -0.01em;
   cursor: pointer;
   transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease,
-    opacity 0.18s ease;
+    opacity 0.18s ease, box-shadow 0.2s ease, filter 0.18s ease;
+}
+
+
+.gs-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
 }
 
 
 .gs-btn:active:not(:disabled) {
-  transform: scale(0.975);
+  transform: translateY(1px) scale(0.985);
 }
 
 
 .gs-btn:disabled {
-  opacity: 0.45;
+  opacity: 0.42;
   cursor: not-allowed;
 }
 
 
 .gs-btn--primary {
-  color: var(--gs-on-accent);
+  color: #fff;
   background: linear-gradient(135deg, var(--gs-accent), var(--gs-accent-deep));
-  box-shadow: 0 14px 28px -16px rgba(167, 139, 250, 0.95);
+  box-shadow: 0 14px 32px -14px rgba(var(--gs-accent-rgb), 0.75), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+
+
+.gs-btn--primary:hover:not(:disabled) {
+  box-shadow: 0 18px 36px -14px rgba(var(--gs-accent-rgb), 0.85), inset 0 1px 0 rgba(255,255,255,0.22);
 }
 
 
 .gs-btn--ghost {
   color: var(--gs-text);
-  background: var(--gs-surface);
+  background: rgba(255, 255, 255, 0.035);
   border-color: var(--gs-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+}
+
+
+.gs-btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--gs-border-strong);
 }
 
 
@@ -680,8 +714,8 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 10px var(--gs-gutter) 18px;
+  gap: 24px;
+  padding: 16px var(--gs-gutter) 24px;
   /* Contenu conçu pour tenir sans défilement ; sécu si clavier ouvert. */
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -782,12 +816,12 @@
 
 
 .gs-hero h1 {
-  margin: 0 0 8px;
-  font-size: clamp(1.65rem, 6.6vw, 2.2rem);
-  line-height: 1.12;
-  letter-spacing: -0.035em;
+  margin: 0 0 10px;
+  font-size: clamp(1.75rem, 6.6vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
   font-weight: 800;
-  background: linear-gradient(180deg, var(--gs-hero-1), var(--gs-hero-2));
+  background: linear-gradient(180deg, var(--gs-hero-1) 30%, var(--gs-hero-2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -796,9 +830,9 @@
 
 .gs-hero p {
   margin: 0;
-  max-width: 44ch;
-  font-size: 0.92rem;
-  line-height: 1.55;
+  max-width: 48ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
   color: var(--gs-dim);
 }
 
@@ -1636,9 +1670,9 @@
 /* --- Onglets Salon / Téléchargements ------------------------------------- */
 .gs-tabs {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   padding: 0 var(--gs-gutter);
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 
@@ -1646,24 +1680,34 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 38px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0 16px;
   border-radius: 999px;
   border: 1px solid var(--gs-border);
-  background: var(--gs-surface);
+  background: rgba(255,255,255,0.02);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.1;
   color: var(--gs-dim);
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 650;
   cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+  transition:
+    background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+
+.gs-tab:hover:not(.is-active) {
+  color: var(--gs-text-soft);
+  background: rgba(var(--gs-accent-rgb), 0.08);
+  border-color: rgba(var(--gs-accent-rgb), 0.28);
 }
 
 
 .gs-tab.is-active {
-  color: var(--gs-text);
-  border-color: rgba(167, 139, 250, 0.5);
-  background: rgba(167, 139, 250, 0.14);
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--gs-accent), var(--gs-accent-deep));
+  box-shadow: 0 8px 20px -10px rgba(var(--gs-accent-rgb), 0.7);
 }
 
 
@@ -1728,7 +1772,7 @@
   bottom: 0;
   z-index: 30;
   width: 100%;
-  max-width: 620px;
+  max-width: var(--gs-content-max);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -1737,31 +1781,31 @@
   border-top: 1px solid var(--gs-border);
   background: linear-gradient(
     to top,
-    rgba(var(--gs-bg-rgb), 0.99) 45%,
-    rgba(var(--gs-bg-rgb), 0.9)
+    rgba(var(--gs-bg-rgb), 0.985) 50%,
+    rgba(var(--gs-bg-rgb), 0.88)
   );
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 @media (min-width: 768px) {
   .gs-app,
   .gs-actionbar {
-    max-width: 720px;
+    max-width: 820px;
   }
 
   .gs-main {
-    gap: 14px;
+    gap: 20px;
   }
 
   .gs-main--tracking {
-    padding-bottom: calc(176px + env(safe-area-inset-bottom));
+    padding-bottom: calc(192px + env(safe-area-inset-bottom));
   }
 
   .gs-list--transfers {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
 
   .gs-list--transfers > .gs-transfer {
@@ -1769,24 +1813,35 @@
   }
 
   .gs-queue {
-    padding: 12px 14px;
-    gap: 10px;
+    padding: 14px 16px;
+    gap: 12px;
   }
 
   .gs-transfer {
-    padding: 12px;
-    gap: 8px;
+    padding: 14px;
+    gap: 10px;
   }
 
   .gs-minibar-panel {
-    max-height: min(34vh, 320px);
+    max-height: min(40vh, 380px);
   }
 }
 
 @media (min-width: 1200px) {
   .gs-app,
   .gs-actionbar {
-    max-width: 760px;
+    max-width: 960px;
+  }
+
+  .gs-main {
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .gs-app,
+  .gs-actionbar {
+    max-width: var(--gs-content-wide);
   }
 }
 
@@ -3120,6 +3175,56 @@ html.gs-theme--light .gs-overlay {
 
 .gs-minibar-track--animated .gs-bar{height:6px}
 .gs-minibar{animation:gs-minibar-in .26s cubic-bezier(.22,.61,.36,1)}
+
+
+/* --- Améliorations desktop / grand écran ---------------------------------- */
+@media (min-width: 768px) {
+  .gs-hero h1 {
+    font-size: clamp(2.2rem, 4.5vw, 3rem);
+  }
+
+  .gs-hero p {
+    font-size: 1rem;
+    max-width: 52ch;
+  }
+
+  .gs-welcome-main {
+    gap: 28px;
+    padding: 24px var(--gs-gutter) 32px;
+  }
+
+  .gs-card {
+    padding: 22px;
+    border-radius: 22px;
+  }
+
+  .gs-actionbar {
+    border-left: 1px solid var(--gs-border);
+    border-right: 1px solid var(--gs-border);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .gs-topbar {
+    padding: 14px 24px;
+  }
+
+  .gs-main {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .gs-tabs {
+    padding: 0 24px;
+  }
+
+  .gs-welcome-main {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
 
 @media (prefers-reduced-motion:reduce){
   .gs-transfer,.gs-queue,.gs-transfer-details,.gs-drop-card,.gs-minibar{animation:none}
