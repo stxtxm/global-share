@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.62] - 2026-11-29
+
+### Changed
+- **Zone principale (`.gs-main`)** : ajout d'une scrollbar fine et discrète, avec `scrollbar-gutter: stable` sur les appareils à pointeur fin pour éviter les décalages de mise en page.
+- **Cartes de transfert (`.gs-transfer`)** : ajout d'un retour visuel au survol (bordure renforcée et fond légèrement teinté).
+- **Mise en page desktop** : largeur maximale de l'application et de la barre d'action plafonnée à 720px (≥768px) puis 760px (≥1200px) pour un meilleur confort de lecture.
+
 ## [1.0.61] - 2026-11-29
 
 ### Fixed

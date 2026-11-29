@@ -1103,6 +1103,28 @@
      quelle que soit la taille d'écran. */
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gs-border-strong) transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gs-main {
+    scrollbar-gutter: stable;
+  }
+}
+
+.gs-main::-webkit-scrollbar {
+  width: 8px;
+}
+
+.gs-main::-webkit-scrollbar-thumb {
+  background-color: var(--gs-border-strong);
+  border-radius: 20px;
+  background-clip: padding-box;
+}
+
+.gs-main::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 
@@ -1350,7 +1372,14 @@
   border-radius: 18px;
   border: 1px solid var(--gs-border);
   background: var(--gs-surface);
-  transition: border-color 0.3s ease;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+@media (hover: hover) {
+  .gs-transfer:hover {
+    border-color: var(--gs-border-strong);
+    background: color-mix(in srgb, var(--gs-surface) 92%, var(--gs-accent-soft));
+  }
 }
 
 
@@ -1710,6 +1739,20 @@
   );
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+}
+
+@media (min-width: 768px) {
+  .gs-app,
+  .gs-actionbar {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .gs-app,
+  .gs-actionbar {
+    max-width: 760px;
+  }
 }
 
 
