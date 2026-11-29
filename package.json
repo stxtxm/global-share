@@ -1,7 +1,7 @@
 {
   "name": "global-share",
-  "version": "1.0.59",
-  "nativeVersion": 13,
+  "version": "1.0.60",
+  "nativeVersion": 11,
   "private": true,
   "scripts": {
     "dev": "next dev",

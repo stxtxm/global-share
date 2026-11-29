@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.60] - 2026-11-29
+
+### Changed
+- **Animations de transfert plus fluides et plus lisibles.** La barre de progression gagne un dégradé animé continu, un balayage lumineux plus doux, un liseré de tête et une ombre adaptée à l’état (en cours, en file, en pause, interrompu, terminé), avec un bref pulse à la complétion. La barre fantôme suit la progression avec un lissage plus souple.
+- **Cartes et miniatures plus vivantes.** La carte de transfert actif a un halo/pulse discret ; la sparkline de débit affiche un remplissage dégradé et un point animé en bout de courbe pendant l’activité. Les animations sont désactivées quand `prefers-reduced-motion` est actif.
+
+Cette amélioration vit dans le bundle web : elle arrive avec la publication Pages et la mise à jour du bundle des applications desktop, sans changement de `nativeVersion`.
+
 ## [1.0.59] - 2026-11-28
 
 ### Fixed
