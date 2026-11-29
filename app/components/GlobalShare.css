@@ -1104,23 +1104,26 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--gs-border-strong) transparent;
+  scrollbar-color: transparent transparent;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .gs-main {
-    scrollbar-gutter: stable;
-  }
+.gs-main:hover,
+.gs-main:focus-within {
+  scrollbar-color: rgba(167, 139, 250, 0.28) transparent;
 }
 
 .gs-main::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 .gs-main::-webkit-scrollbar-thumb {
-  background-color: var(--gs-border-strong);
+  background-color: transparent;
   border-radius: 20px;
-  background-clip: padding-box;
+}
+
+.gs-main:hover::-webkit-scrollbar-thumb,
+.gs-main:focus-within::-webkit-scrollbar-thumb {
+  background-color: rgba(167, 139, 250, 0.28);
 }
 
 .gs-main::-webkit-scrollbar-track {
@@ -1745,6 +1748,38 @@
   .gs-app,
   .gs-actionbar {
     max-width: 720px;
+  }
+
+  .gs-main {
+    gap: 14px;
+  }
+
+  .gs-main--tracking {
+    padding-bottom: calc(176px + env(safe-area-inset-bottom));
+  }
+
+  .gs-list--transfers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gs-list--transfers > .gs-transfer {
+    min-width: 0;
+  }
+
+  .gs-queue {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .gs-transfer {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .gs-minibar-panel {
+    max-height: min(34vh, 320px);
   }
 }
 

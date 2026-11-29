@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.63] - 2026-11-29
+
+### Fixed
+
+- **Scrollbar desktop pendant les transferts** : suppression de la réservation permanente du gutter de défilement sur `gs-main` en desktop, qui laissait apparaître une barre de défilement même sans débordement. La barre reste fine, discrète et ne se révèle qu’au survol/focus quand le contenu défile réellement.
+
+### Changed
+
+- **Layout du salon pendant les transferts** : les cartes de transfert passent en grille 2 colonnes sur desktop, avec padding et espacement resserrés, pour réduire fortement la hauteur occupée.
+- **Suivi des transferts plus compact** : panneau de suivi réduit, padding inférieur du contenu ajusté pendant un transfert actif, et section file d’attente/Transferts plus dense pour garder les actions visibles sans faire défiler inutilement la page.
+
 ## [1.0.62] - 2026-11-29
 
 ### Changed

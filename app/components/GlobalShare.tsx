@@ -3075,12 +3075,12 @@ export default function GlobalShare() {
 
         {/* Transferts en cours et terminés */}
         {tab === 'room' && transfers.length > 0 && (
-          <section className="gs-section" aria-label="Transferts">
+          <section className="gs-section gs-section--transfers" aria-label="Transferts">
             <div className="gs-section-head">
               <h2 className="gs-section-title">Transferts</h2>
               <span className="gs-count">{transfers.length}</span>
             </div>
-            <div className="gs-list">
+            <div className="gs-list gs-list--transfers">
               {sortedTransfers.map((t, i) => {
                 const expanded = expandedTransfers.has(t.id);
                 const eta = formatEta(Math.max(0, t.file.size - t.confirmed), t.speed);
