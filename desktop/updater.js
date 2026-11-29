@@ -2,7 +2,7 @@
 
 const { app, ipcMain, shell } = require('electron');
 const { autoUpdater } = require('electron-updater');
-const { spawn } = require('node:child_process');
+const { spawn, spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const webUpdates = require('./web-updates');
@@ -187,10 +187,25 @@ function hasCommand(command) {
   });
 }
 
+const _dnfNoGpgFlagCache = new Map();
+function dnfNoGpgFlag(command) {
+  if (_dnfNoGpgFlagCache.has(command)) return _dnfNoGpgFlagCache.get(command);
+  let flag = '--nogpgcheck';
+  try {
+    const r = spawnSync(command, ['--version'], { encoding: 'utf8', timeout: 3000 });
+    const out = `${r.stdout || ''}${r.stderr || ''}`;
+    flag = /\bdnf5\b/i.test(out) ? '--no-gpgchecks' : '--nogpgcheck';
+  } catch {
+    flag = hasCommand('dnf5') ? '--no-gpgchecks' : '--nogpgcheck';
+  }
+  _dnfNoGpgFlagCache.set(command, flag);
+  return flag;
+}
+
 function installCommand(type, installer) {
   if (type === 'deb') return ['dpkg', ['-i', installer]];
-  if (hasCommand('dnf')) return ['dnf', ['install', '--nogpgcheck', '-y', installer]];
-  if (hasCommand('yum')) return ['yum', ['install', '--nogpgcheck', '-y', installer]];
+  if (hasCommand('dnf')) return ['dnf', ['install', dnfNoGpgFlag('dnf'), '-y', installer]];
+  if (hasCommand('yum')) return ['yum', ['install', dnfNoGpgFlag('yum'), '-y', installer]];
   return ['rpm', ['-Uvh', '--replacepkgs', '--replacefiles', '--nodeps', installer]];
 }
 
@@ -198,7 +213,7 @@ function installCommand(type, installer) {
  * Repli PackageKit. `--allow-untrusted` est nécessaire pour un paquet local :
  * PackageKit peut le classer « need-untrusted » même signé avec la clé
  * importée. Ce chemin ne sert que si pkexec est inutilisable ; sinon
- * pkexec + dnf --nogpgcheck est plus direct et ne dépend pas de cette politique.
+ * pkexec + dnf --no-gpgchecks est plus direct et ne dépend pas de cette politique.
  */
 function pkconCommand(installer) {
   if (!hasCommand('pkcon')) return null;
@@ -239,7 +254,7 @@ function friendlyInstallError(output, type) {
   if (lower.includes('need-untrusted') || lower.includes('package-install-untrusted')) {
     return 'PackageKit considère ce paquet local comme non fiable malgré sa signature. '
       + 'Utilisez « Ouvrir le paquet », « Copier dans Fichiers », ou installez-le avec '
-      + '« sudo dnf install --nogpgcheck <fichier.rpm> ».';
+      + '« sudo dnf install --no-gpgchecks <fichier.rpm> ».';
   }
   if (lower.includes('no authentication agent') || lower.includes('authentication agent')) {
     return 'Aucun agent polkit graphique actif dans cette session (Fedora/Nobara/terminal). '
@@ -251,14 +266,14 @@ function friendlyInstallError(output, type) {
   if (lower.includes('must be setuid root') || lower.includes('requires root')
       || lower.includes('polkit 127') || lower.includes('pkexec')) {
     return 'pkexec ne peut pas élever les privilèges sur ce système (polkit ≥ 127 ou durcissement). '
-      + 'Utilisez « Ouvrir le paquet » ou « sudo dnf install --nogpgcheck <fichier.rpm> ».';
+      + 'Utilisez « Ouvrir le paquet » ou « sudo dnf install --no-gpgchecks <fichier.rpm> ».';
   }
   if (lower.includes('not authorized') || lower.includes('not authorised')
       || lower.includes('authentication') || lower.includes('dismissed')
       || lower.includes('cancelled') || lower.includes('annul')) {
     return 'Authentification administrateur refusée ou annulée. '
       + 'Réessayez, ou utilisez « Ouvrir le paquet » / « Copier dans Fichiers » / '
-      + '« sudo dnf install --nogpgcheck <fichier.rpm> ».';
+      + '« sudo dnf install --no-gpgchecks <fichier.rpm> ».';
   }
   if (lower.includes('gpg') || lower.includes('signature') || lower.includes('key')) {
     return 'Le paquet n’a pas pu être vérifié (clé GPG). Utilisez « Ouvrir le paquet » '
@@ -594,7 +609,7 @@ async function installUpdate() {
     publish({ status: 'error', installerPath: null, message: 'Le paquet téléchargé est introuvable. Relancez le téléchargement.' });
     return state;
   }
-  // pkexec + dnf --nogpgcheck d'abord : chemin éprouvé sur Fedora/GNOME, et
+  // pkexec + dnf --no-gpgchecks d'abord : chemin éprouvé sur Fedora/GNOME, et
   // indépendant de la politique « only_trusted » de PackageKit qui reclasse
   // les RPM locaux en need-untrusted. pkcon reste un repli quand pkexec est
   // structurellement inutilisable (polkit ≥ 127 / non setuid / agent absent).
